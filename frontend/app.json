@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Open Clinic EMR",
+    "slug": "open-clinic-emr",
+    "version": "1.0.0",
+    "orientation": "default",
+    "scheme": "openclinic",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.example.openclinicemr" },
+    "android": {
+      "package": "com.example.openclinicemr",
+      "adaptiveIcon": { "foregroundImage": "./assets/icon.png", "backgroundColor": "#0F3347" }
+    },
+    "web": { "bundler": "metro", "favicon": "./assets/favicon.png" },
+    "plugins": ["expo-secure-store", "expo-sharing", "expo-font", "expo-status-bar", "@react-native-community/datetimepicker"]
+  }
+}

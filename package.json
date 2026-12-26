@@ -1,0 +1,11 @@
+{
+  "name": "open-clinic-emr-root",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "web": "npm --prefix frontend run web",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "test:app": "npm --prefix frontend test",
+    "build:web": "npm --prefix frontend run export:web"
+  }
+}
