@@ -14,8 +14,7 @@ The full guide, with screenshots, is in `docs/Open Clinic EMR Documentation.pdf`
 3. Double-click `start-demo.bat` to explore fictional records, or `start.bat` for a real, empty clinic.
 4. The app opens at http://localhost:8081. API documentation is at http://localhost:8000/docs.
 
-With `start.bat`, the first screen asks for a **setup code**. It is printed in the "Clinic API" window and saved in
-`backend/data/setup-code.txt`. It works once, to create the clinic owner. There are no built-in accounts.
+With `start.bat`, the first screen asks for a **setup code**. It is printed in the "Clinic API" window and saved in `backend/data/setup-code.txt`. It works once, to create the clinic owner. There are no built-in accounts.
 
 ## Start on macOS or Linux
 
@@ -32,9 +31,7 @@ Demo data: `DATABASE_URL=sqlite:///./data/demo.db DEMO_MODE=true python manage.p
 
 ## Android and iOS
 
-Run the API with `--host 0.0.0.0` (as `start.bat` does), then `cd frontend && npx expo start` and scan the code with Expo Go
-on the same Wi-Fi. The app looks for the API on port 8000 of the computer that serves it. For a different address, set
-`EXPO_PUBLIC_API_URL` in `frontend/.env`. Allow Python through the Windows firewall if the phone cannot connect.
+Run the API with `--host 0.0.0.0` (as `start.bat` does), then `cd frontend && npx expo start` and scan the code with Expo Go on the same Wi-Fi. The app looks for the API on port 8000 of the computer that serves it. For a different address, set `EXPO_PUBLIC_API_URL` in `frontend/.env`. Allow Python through the Windows firewall if the phone cannot connect.
 
 ## Configuration
 
@@ -62,7 +59,7 @@ cd frontend && npm run export:web && cd .. && python e2e/run.py    # needs: pip 
 
 ## Layout
 
-```
+```text
 backend/main.py            app, middleware, health check
 backend/app/routers/       auth, clinic, patients, queue, consultations, billing, finance
 backend/app/models.py      tables and constraints       backend/alembic/   migrations
@@ -79,3 +76,23 @@ e2e/run.py                 the whole workflow in a real browser
 - Allergy checks compare names as text. They do not know drug classes or interactions.
 - Data is not encrypted on disk. Use disk encryption, and HTTPS if the app leaves the clinic network.
 - SQLite is what has been tested. PostgreSQL is supported by the code but has not been run.
+
+## Architecture Overview
+
+![Open Clinic EMR Architecture Diagram](./electron244-open-clinic-emr-diagram.png)
+
+Open Clinic EMR follows a modular three-layer architecture connecting the React Native / Expo frontend to the FastAPI backend and a SQLite database.
+
+### 1. Client & API Layer (`frontend/src/`)
+- **Screens (`screens/`):** Dedicated views for each clinic area including queue management, consultations, patient records, billing, and finance.
+- **Typed API Client (`api/`):** Centralizes all HTTP requests to the FastAPI backend with typed request/response shapes.
+- **Shared UI & Documents (`components/`, `documents/`):** Reusable interface components alongside printable receipt and prescription layouts.
+
+### 2. Backend API (`backend/`)
+- **Entry & Middleware (`main.py`):** Initializes the FastAPI app, CORS/middleware configuration, and health check endpoint.
+- **Domain Routers (`app/routers/`):** Handles core endpoints separated by module—`auth`, `clinic`, `patients`, `queue`, `consultations`, `billing`, and `finance`.
+- **Database Models & Migrations (`app/models.py`, `alembic/`):** Defines relational tables, constraints, and schema migrations.
+
+### 3. Data & Verification
+- **Persistence (`backend/data/`):** Stores the SQLite database (with automated backups prior to migration) and single-use setup code (`setup-code.txt`).
+- **End-to-End Flow (`e2e/run.py`):** Automates the full clinic workflow in a real browser using Playwright.
