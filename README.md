@@ -7,6 +7,32 @@ The full guide, with screenshots, is in `docs/Open Clinic EMR Documentation.pdf`
 
 > This project has had no legal, regulatory or clinical-safety review. Get one before entering real patient records.
 
+## Screenshots
+
+### Authentication & Role Dashboards
+
+| Sign In | Clinic Today (Owner View) |
+| :---: | :---: |
+| ![Sign In](./docs/01-sign-in.png) | ![Clinic Today Owner View](./docs/02-clinic-today-owner.png) |
+| Role-based login with quick demo access for Clinic owner, Doctor, and Receptionist. | Overview of waiting count, seen today, registered patients, collections, outstanding bills, doctors, and appointments. |
+
+| Your Clinic Today (Doctor View) | Appointments |
+| :---: | :---: |
+| ![Your Clinic Today Doctor View](./docs/03-clinic-today-doctor.png) | ![Appointments](./docs/08-appointments.png) |
+| Focused doctor dashboard with active patient call-in, waiting list, collections, and scheduled appointments. | Daily appointment schedule with doctor filters, date picker, booking, check-in, change, and cancel actions. |
+
+### Queue & Check-In Workflows
+
+| Queue (All Tokens) | Queue (With Doctor & Completed) |
+| :---: | :---: |
+| ![Queue All Tokens](./docs/04-queue-all.png) | ![Queue With Doctor](./docs/05-queue-with-doctor.png) |
+| Filter tokens by doctor or status, search by name/phone/ID/token, and auto-refresh every 8 seconds. | Track patients currently with a doctor (with "Put back" action) and completed visits ready for billing. |
+
+| Check in a Patient Modal | Queue (Receptionist View) |
+| :---: | :---: |
+| ![Check in a Patient](./docs/06-check-in-modal.png) | ![Queue Receptionist View](./docs/07-queue-receptionist.png) |
+| Search registered patients, assign a doctor, add an optional visit reason, and issue a token. | Streamlined front-desk queue view tailored for receptionists with call-in and change controls. |
+
 ## Start on Windows
 
 1. Install Python 3.10 or newer (tick **Add python.exe to PATH**) and Node.js 22 LTS or newer.
@@ -96,3 +122,4 @@ Open Clinic EMR follows a modular three-layer architecture connecting the React 
 ### 3. Data & Verification
 - **Persistence (`backend/data/`):** Stores the SQLite database (with automated backups prior to migration) and single-use setup code (`setup-code.txt`).
 - **End-to-End Flow (`e2e/run.py`):** Automates the full clinic workflow in a real browser using Playwright.
+````[cite: 1, 2, 3, 4, 5, 6, 7, 8]
